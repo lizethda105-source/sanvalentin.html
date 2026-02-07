@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi San Valentín? 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f8cdda, #fbd6e3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  border: 3px solid #e7a9c6;
+}
+
+h1 {
+  color: #b03060;
+}
+
+.countdown {
+  font-size: 1.1em;
+  margin: 15px 0;
+  font-weight: bold;
+  color: #3a5f52;
+}
+
+p {
+  font-size: 1em;
+  line-height: 1.5;
+  color: #5a2a44;
+}
+
+.buttons {
+  margin-top: 20px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 1em;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.yes {
+  background-color: #d63384;
+  color: white;
+}
+
+.no {
+  background-color: #6b8f71;
+  color: white;
+  position: absolute;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 1.15em;
+  color: #b03060;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>💖 San Valentín 💖</h1>
+
+  <div class="countdown" id="countdown"></div>
+
+  <p>
+    Desde que llegaste a mi vida, los días son más bonitos  
+    y los momentos contigo siempre valen la pena.
+  </p>
+
+  <p>
+    Este sábado <strong>14 a las 8:30 pm</strong>  
+    quiero compartir algo especial contigo…
+  </p>
+
+  <h2>¿Quieres ser mi San Valentín? 💌</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="accept()">Sí, obvio 💕</button>
+    <button class="no" onclick="moveButton(this)">No 🙈</button>
+  </div>
+
+  <div class="message" id="message">
+    💞 Sabía que dirías que sí 💞<br>
+    Prepárate para una noche bonita,  
+    llena de cariño y besos 💋
+  </div>
+</div>
+
+<script>
+const countdown = document.getElementById("countdown");
+
+const targetDate = new Date();
+targetDate.setMonth(1);
+targetDate.setDate(14);
+targetDate.setHours(20,30,0);
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    countdown.innerHTML = "💘 ¡Hoy es el día! 💘";
+    return;
+  }
+
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff / (1000*60*60)) % 24);
+  const minutes = Math.floor((diff / (1000*60)) % 60);
+
+  countdown.innerHTML = `⏳ Faltan ${days} días, ${hours} horas y ${minutes} minutos`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function accept() {
+  document.getElementById("message").style.display = "block";
+}
+
+function moveButton(btn) {
+  const maxX = 250;
+  const maxY = 80;
+
+  btn.style.left = Math.random() * maxX + "px";
+  btn.style.top = Math.random() * maxY + "px";
+}
+</script>
+
+</body>
+</html>
